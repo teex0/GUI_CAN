@@ -2,12 +2,13 @@
 
 #include <QMainWindow>
 #include <memory>
+#include <QTimer>
 
 #include "MotorManager.hpp"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
-class MainWindow;
+class MainWindow; // Namespace gerado automaticamente pelo uic a partir do .ui
 }
 QT_END_NAMESPACE
 
@@ -20,7 +21,7 @@ public:
         std::shared_ptr<MotorManager> motorManager,
         QWidget *parent = nullptr);
 
-    ~MainWindow();
+    ~MainWindow() override;
 
 private slots:
     void onTorqueOnClicked();
@@ -32,8 +33,9 @@ private slots:
 private:
     void updateDisplay();
 
-    Ui::MainWindow *ui_;
+    // unique_ptr evita vazamento de memória sem precisar de 'delete' manual no destrutor
+    std::unique_ptr<Ui::MainWindow> ui_;
 
     std::shared_ptr<MotorManager> motorManager_;
-    QTimer *updateTimer_;
+    QTimer *updateTimer_{nullptr};
 };
